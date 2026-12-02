@@ -1,5 +1,5 @@
 import { Component, inject, input } from '@angular/core';
-import { IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent, IonList, IonItem, IonItemSliding, IonItemOptions, IonItemOption, IonIcon, IonLabel } from '@ionic/angular';
 
 import { Mail } from '../services/mail';
 
@@ -7,7 +7,7 @@ import { Mail } from '../services/mail';
   selector: 'app-folder',
   templateUrl: './folder.page.html',
   styleUrls: ['./folder.page.scss'],
-  imports: [IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent],
+  imports: [IonLabel, IonIcon, IonItemOption, IonItemOptions, IonItemSliding, IonItem, IonList, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent],
 })
 export class FolderPage {
   readonly folder = input.required<string>();
@@ -29,7 +29,10 @@ export class FolderPage {
     // console.log(this.emailList);
   }
 
+setStatus(emailId:number, statusId:number):void{
 
+
+}
 
   
   

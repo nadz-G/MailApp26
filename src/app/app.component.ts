@@ -19,6 +19,8 @@ import { addIcons } from 'ionicons';
 import {
   mailOutline,
   mailSharp,
+  mailOpenOutline,
+  mailOpenSharp,
   paperPlaneOutline,
   paperPlaneSharp,
   heartOutline,
@@ -69,6 +71,8 @@ export class AppComponent {
     addIcons({
       mailOutline,
       mailSharp,
+      mailOpenOutline,
+      mailOpenSharp,
       paperPlaneOutline,
       paperPlaneSharp,
       heartOutline,

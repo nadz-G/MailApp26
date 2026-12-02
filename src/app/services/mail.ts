@@ -12,6 +12,41 @@ export class Mail {
         this.loadEmails();
     }
 
+    filterEmails(folder:string):any[]{
+        switch(folder){
+            case "Inbox":
+                {
+                this.filteredList = this.emailList.filter(x => x.status == 1 || x.status == 0 || x.status == 3); // || means "or"
+                break;
+                }
+                case "Sent":
+                    {
+                    this.filteredList = this.emailList.filter(
+                    x => x.status == 2);
+                    break;
+                    }
+                    case "Favorites":
+                    {
+                    this.filteredList = this.emailList.filter(
+                    x => x.status == 3);
+                    break;
+                    }
+                    case "Spam":
+                    {
+                    this.filteredList = this.emailList.filter(
+                    x => x.status == 6);
+                    break;
+                    }
+                default:
+                    {
+                    this.filteredList = this.emailList.filter(x => x.status == 1 || x.status == 0 || x.status == 3);
+                    break;
+                    }
+    
+    }
+     return this.filteredList;
+    
+    }
     loadEmails():any[]{
         this.emailList = [
             {
@@ -21,7 +56,7 @@ export class Mail {
                 fromEmail:"joeborg@gmail.com",
                 message:"asdf qwerty",
                 status:0,
-                icon:0
+                icon:5
             },
             {
                 id:2,
@@ -46,4 +81,15 @@ export class Mail {
         this.iconList = ["mail","mail-open","paper-plane","heart","archive","trash","warning"];
         return this.iconList;
     }
+
+
+    setStatus(emailId:number, statusId:number):void{
+        this.emailList.find(x => emailId).status = statusId;
+        this.emailList.find(x => emailId).icon = statusId;
+    }
+
+
+
 }
+
+
